@@ -19,7 +19,7 @@
   </picture>
 </p>
 
-Polypary is a Mac app that draws a code file as a graph. Every function is a card with arrows to the functions it calls, and you read it from top to bottom. It helps when you don't know the code yet.
+Polypary draws a code file as a graph. Every function is a card with arrows to the functions it calls, and you read it from top to bottom. It helps when you don't know the code yet.
 
 ## Features
 
