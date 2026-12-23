@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="Polypary" height="80">
+    <img src="media/logo-light.webp" alt="Polypary" width="417">
   </picture>
 </p>
 
@@ -115,7 +115,7 @@ Polypary doesn't edit your code or send it anywhere. There are some diagrams of 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="Polypary" height="72">
+    <img src="media/logo-light.webp" alt="Polypary" width="375">
   </picture>
 </p>
 
