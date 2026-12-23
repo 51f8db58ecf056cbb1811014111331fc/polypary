@@ -1,0 +1,9 @@
+/target
+/servers/bin
+.DS_Store
+.env
+.env.*
+*.log
+*.swp
+.idea/
+.vscode/
