@@ -84,7 +84,7 @@ Polypary draws a code file as a graph. Every function is a card with arrows to t
 
 Polypary runs on Macs with Apple silicon and macOS 13 or later.
 
-1. Download [Polypary.dmg](download/Polypary.dmg), open it and drag Polypary to Applications.
+1. Download [Polypary.dmg](../../releases/latest/download/Polypary.dmg), open it and drag Polypary to Applications.
 2. Open Polypary. macOS blocks it the first time because the app isn't notarized.
 3. In System Settings, go to Privacy & Security and click Open Anyway.
 
@@ -122,7 +122,7 @@ Polypary doesn't edit your code or send it anywhere. There are some diagrams of 
 <p align="center">
   <a href="../../issues/new">Report a bug</a> ·
   <a href="../../issues/new">Request a feature</a> ·
-  <a href="download/Polypary.dmg">Download</a>
+  <a href="../../releases">Releases</a>
 </p>
 
 <p align="center">Released under <a href="LICENSE">GPL-3.0</a>. The bundled tools keep <a href="licenses/README.md">their own licenses</a>.</p>
