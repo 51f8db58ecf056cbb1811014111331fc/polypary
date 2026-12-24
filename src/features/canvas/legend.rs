@@ -5,6 +5,7 @@ use super::card::number_chip;
 use super::colors::{link_color, meaning};
 use super::lines::is_dashed;
 use crate::features::board::Board;
+use crate::shared::footer::FOOTER_HEIGHT;
 use crate::shared::graph::LinkKind;
 
 const KINDS: [LinkKind; 7] = [
@@ -25,7 +26,8 @@ const DASHED: &[[f32; 2]] = &[[0.0, 5.0], [9.0, 14.0]];
 const ITEM_HEIGHT: f32 = 22.0;
 const ITEM_GAP: f32 = 6.0;
 const ITEM_MARGIN: f32 = 9.0;
-const STRIP_PADDING: [f32; 2] = [4.0, 5.0];
+const STRIP_SIDES: f32 = 4.0;
+const STRIP_ABOVE_AND_BELOW: f32 = (FOOTER_HEIGHT - ITEM_HEIGHT) / 2.0;
 
 pub fn legend(board: &Board, kit: &Kit) -> El {
     let has_run_order = board.cards.iter().any(|card| card.run_number.is_some());
@@ -45,8 +47,8 @@ pub fn legend(board: &Board, kit: &Kit) -> El {
         .w_full()
         .flex_wrap()
         .justify_center()
-        .px(STRIP_PADDING[0])
-        .py(STRIP_PADDING[1])
+        .px(STRIP_SIDES)
+        .py(STRIP_ABOVE_AND_BELOW)
         .children(items);
 
     col()

@@ -1,10 +1,20 @@
-use rune::El;
+use rune::{El, col};
 use rune_kit::{FileNode, Kit, Tree};
 use rune_theme_opencode::tree_icons;
 
-use crate::app::App;
+use crate::app::{App, FRAME_INSET};
+use crate::shared::footer::version;
+
+const VERSION_SIDES: f32 = 8.0;
 
 pub fn side_panel(app: &App, kit: &Kit) -> El {
+    col().w_full().grow(1.0).min_h(0.0).children([
+        file_tree(app, kit).grow(1.0).min_h(0.0),
+        version(kit).px(VERSION_SIDES).mb(FRAME_INSET),
+    ])
+}
+
+fn file_tree(app: &App, kit: &Kit) -> El {
     let is_dark = kit.dark;
 
     Tree::new(|app: &App| &app.files.tree, |app: &mut App| &mut app.files.tree, FileNode::label)

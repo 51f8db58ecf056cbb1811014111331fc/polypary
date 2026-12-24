@@ -6,9 +6,9 @@ use super::App;
 use super::toolbar::toolbar;
 use crate::features::canvas::board_view;
 use crate::features::files::side_panel;
-use crate::features::welcome::welcome;
+use crate::features::welcome::{no_file_open, welcome};
 
-const FRAME_INSET: f32 = 8.0;
+pub const FRAME_INSET: f32 = 8.0;
 const PANEL_PADDING: f32 = 8.0;
 const TOGGLE_PAST_WINDOW_BUTTONS: f32 = 16.0;
 const TOGGLE_EDGE: f32 = 18.0;
@@ -57,13 +57,24 @@ fn main_area(app: &App, film: Option<Player>, kit: &Kit) -> El {
         return board_view(app, kit);
     }
 
-    welcome(app, film, kit).on_layout_tx(|app: &mut App, [_, _, width, height], tx| {
+    let page =
+        if app.is_waiting_for_a_file() { no_file_open(kit) } else { welcome(app, film, kit) };
+
+    page.on_layout_tx(|app: &mut App, [_, _, width, height], tx| {
         app.canvas.resized([width, height], tx);
     })
 }
 
 impl App {
-    fn is_at_start(&self) -> bool {
+    pub(super) fn is_at_start(&self) -> bool {
+        self.files.folder.is_none() && self.has_nothing_to_show()
+    }
+
+    pub(super) fn is_waiting_for_a_file(&self) -> bool {
+        self.files.folder.is_some() && self.has_nothing_to_show()
+    }
+
+    fn has_nothing_to_show(&self) -> bool {
         self.shown.is_none() && self.file.is_none() && self.error.is_none()
     }
 }

@@ -20,6 +20,7 @@ use crate::features::welcome::Film;
 use crate::shared::shipped::shipped;
 
 pub use dialogs::OpenKind;
+pub use view::FRAME_INSET;
 pub use window::run;
 
 const NAME: &str = "Polypary";
@@ -114,12 +115,13 @@ impl App {
 
         match closed {
             Closed::Next(next) => self.show(next),
-            Closed::NothingLeft => self.go_to_welcome(tx),
+            Closed::NothingLeft => self.wait_for_a_file(tx),
         }
     }
 
-    fn go_to_welcome(&mut self, tx: &mut Tx) {
+    fn wait_for_a_file(&mut self, tx: &mut Tx) {
         self.loader.stop();
+        self.files.tree.clear_selection();
         self.canvas.clear_selection();
         self.file = None;
         self.error = None;

@@ -3,6 +3,7 @@ use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 use rune_theme_opencode::icons;
 
 use crate::app::{App, OpenKind};
+use crate::shared::footer::version;
 
 const FILM_SHAPE: f32 = 16.0 / 9.0;
 const FILM_SIDES: f32 = 64.0;
@@ -13,9 +14,22 @@ const BUTTON_WIDTH: f32 = 164.0;
 const BUTTON_GAP: f32 = 10.0;
 const TEXT_GAP: f32 = 8.0;
 const TEXT_TO_BUTTONS: f32 = 12.0;
+const VERSION_SIDES: f32 = 16.0;
 
 pub fn welcome(app: &App, film: Option<Player>, kit: &Kit) -> El {
-    let page = col().key("welcome").w_full().h_full().center();
+    let has_no_side_panel = app.files.folder.is_none();
+    let version_in_corner = has_no_side_panel.then(|| version(kit).px(VERSION_SIDES));
+
+    col()
+        .key("welcome")
+        .w_full()
+        .h_full()
+        .child(introduction(app, film, kit).grow(1.0))
+        .children(version_in_corner)
+}
+
+fn introduction(app: &App, film: Option<Player>, kit: &Kit) -> El {
+    let page = col().w_full().center();
 
     match film {
         Some(film) => page
@@ -38,7 +52,10 @@ fn message(app: &App, kit: &Kit) -> [El; 2] {
     let (title, details) = match (&app.error, &app.file) {
         (Some(error), _) => ("That didn't work", error.as_str()),
         (None, Some(_)) => ("Reading…", ""),
-        (None, None) => ("See a file in the order it runs", "Rust, Go, TypeScript, Ruby and Bash"),
+        (None, None) => (
+            "See your code as a graph, in the order it runs",
+            "Rust, Go, TypeScript, Ruby and Bash",
+        ),
     };
 
     [
