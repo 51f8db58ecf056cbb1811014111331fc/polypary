@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center">See your code as a graph, in the order it runs.</p>
+<p align="center"><b>See your code as a graph, in the order it runs.</b></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-macOS-black?logo=apple&logoColor=white" alt="Platform: macOS">
