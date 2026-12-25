@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="media/status-dark.svg"><img src="media/status-light.svg" alt="In alpha. Watch the repository for updates"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="media/alpha-dark.svg"><img src="media/alpha-light.svg" alt="In alpha. Watch the repository for updates"></picture>
 </p>
 
 <p align="center">
