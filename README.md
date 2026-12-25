@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="media/status-dark.svg"><img src="media/status-light.svg" alt="In alpha. Updates itself when a new version is out"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="media/status-dark.svg"><img src="media/status-light.svg" alt="In alpha. Update from inside the app with a click"></picture>
 </p>
 
 <p align="center">
@@ -110,7 +110,7 @@ open target/bundle/Polypary.app
 
 ## Updates
 
-When a new version is out, a button with a blue dot takes the place of the version number. Click it to download the update. When it's ready, click it again to restart into the new version, or just quit and the update installs itself.
+When a new version is out, a button with a blue dot takes the place of the version number. Nothing is downloaded until you click it. When the download is done, click it again to restart into the new version. If you quit instead, the update you downloaded is installed as Polypary closes.
 
 ## Getting started
 
