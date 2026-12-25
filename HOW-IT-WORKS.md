@@ -64,6 +64,8 @@ Every update is signed. The app has the public key and refuses an update that wa
 
 `release.sh` builds the disk image, the update and `latest.json`, which tells installed apps about the new version. All three have to be on the release. The private key is in `~/.config/polypary/update-key`. Keep a backup, because installed apps can't update without it.
 
+The install window's look is in `assets/disk-image`: the background picture and `DS_Store`, where Finder keeps the window size and icon positions. To change the layout, arrange the window on a writable disk image named Polypary, eject it, and copy its `.DS_Store` here. Make that image in a neutral folder such as `/private/tmp/polypary-image`, because Finder saves the folder's path in the file.
+
 ## Where the code is
 
 Every feature has a folder in `src/features`, with its tests. Code that several features need is in `src/shared`.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540">
+  <rect width="420" height="540" fill="#f7f7f7"/>
+  <path d="M12 9V540M30 9V540M48 9V540M66 9V540M84 9V540M102 9V540M120 9V540M138 9V540M156 9V540M174 9V540M192 9V540M228 9V540M246 9V540M264 9V540M282 9V540M300 9V540M318 9V540M336 9V540M354 9V540M372 9V540M390 9V540M408 9V540M210 9V190M210 297V540" fill="none" stroke="#d3d3d3" stroke-width="1.8" stroke-linecap="round" stroke-dasharray=".01 17.99"/>
+  <path d="M210 210v58" stroke="#8a8a8a" stroke-width="2"/>
+  <path d="M210 279l-6-11h12z" fill="#8a8a8a"/>
+</svg>
