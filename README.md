@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="Polypary" width="250">
+    <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.svg">
+    <img src="media/logo-light.svg" alt="Polypary" width="250">
   </picture>
 </p>
 
@@ -125,8 +125,8 @@ Polypary doesn't edit your code or send it anywhere. It does check GitHub for ne
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="Polypary" width="200">
+    <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.svg">
+    <img src="media/logo-light.svg" alt="Polypary" width="200">
   </picture>
 </p>
 
