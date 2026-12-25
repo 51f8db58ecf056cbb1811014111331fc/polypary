@@ -8,12 +8,13 @@
 <p align="center"><b>See your code as a graph, in the order it runs.</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/platform-macOS-black?logo=apple&logoColor=white" alt="Platform: macOS">
-  <img src="https://img.shields.io/badge/supported%20languages-Rust%20%C2%B7%20Go%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Bash-6B7280" alt="Supported languages: Rust, Go, TypeScript, Ruby and Bash">
+  <a href="https://github.com/sandcurl/polypary/releases/latest"><img src="https://img.shields.io/github/v/release/sandcurl/polypary?color=blue" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Rust-2024%20edition-blue?logo=rust&logoColor=white" alt="Rust 2024 edition">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="media/status-dark.svg"><img src="media/status-light.svg" alt="In alpha. Update from inside the app with a click"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="media/status-dark.svg"><img src="media/status-light.svg" alt="In alpha. Watch the repository for updates"></picture>
 </p>
 
 <p align="center">
