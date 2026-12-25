@@ -13,6 +13,10 @@
 </p>
 
 <p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="media/status-dark.svg"><img src="media/status-light.svg" alt="In alpha. Updates itself when a new version is out"></picture>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/hero-dark.webp">
     <img src="media/hero-light.webp" width="75%" alt="A tour of Polypary: a file turning into a tree in the order it runs, following a call into another file, the steps that lead to a card, the kinds of arrows, five languages and a 4,292-line file">
@@ -84,12 +88,11 @@ Polypary draws a code file as a graph. Every function is a card with arrows to t
 
 Polypary runs on Macs with Apple silicon and macOS 13 or later.
 
-> [!NOTE]
-> Polypary is a work in progress and still in alpha. There are no auto-updates yet, so watch this repository to hear about new releases.
+<a href="../../releases/latest/download/Polypary.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="media/download-dark.svg"><img src="media/download-light.svg" alt="Download for Mac"></picture></a>
 
-1. Download [Polypary.dmg](../../releases/latest/download/Polypary.dmg), open it and drag Polypary to Applications.
+1. Open `Polypary.dmg` and drag Polypary onto Applications.
 2. Open Polypary. macOS blocks it the first time because the app isn't notarized.
-3. In System Settings, go to Privacy & Security and click Open Anyway.
+3. In System Settings, go to Privacy & Security and click Open Anyway. You only have to do this once.
 
 <details>
 <summary>Build it from source</summary>
@@ -105,13 +108,17 @@ open target/bundle/Polypary.app
 
 </details>
 
+## Updates
+
+When a new version is out, a button with a blue dot takes the place of the version number. Click it to download the update. When it's ready, click it again to restart into the new version, or just quit and the update installs itself.
+
 ## Getting started
 
 1. Click "See an example" to try it on a small coffee shop project, or press <kbd>cmd</kbd> + <kbd>O</kbd> to open your own file or folder.
 2. Start at card 1 and follow the numbers down.
 3. Keep it open while you or an agent edit the file. It redraws every time the file is saved.
 
-Polypary doesn't edit your code or send it anywhere. There are some diagrams of the insides in [how it works](HOW-IT-WORKS.md).
+Polypary doesn't edit your code or send it anywhere. It does check GitHub for new versions of itself. There are some diagrams of the insides in [how it works](HOW-IT-WORKS.md).
 
 ---
 
@@ -122,10 +129,6 @@ Polypary doesn't edit your code or send it anywhere. There are some diagrams of 
   </picture>
 </p>
 
-<p align="center">
-  <a href="../../issues/new">Report a bug</a> ·
-  <a href="../../issues/new">Request a feature</a> ·
-  <a href="../../releases">Releases</a>
-</p>
+<p align="center"><a href="../../issues/new"><picture><source media="(prefers-color-scheme: dark)" srcset="media/bug-dark.svg"><img src="media/bug-light.svg" alt="Report a bug"></picture></a><a href="../../issues/new"><picture><source media="(prefers-color-scheme: dark)" srcset="media/feature-dark.svg"><img src="media/feature-light.svg" alt="Request a feature"></picture></a><a href="../../releases"><picture><source media="(prefers-color-scheme: dark)" srcset="media/releases-dark.svg"><img src="media/releases-light.svg" alt="Releases"></picture></a><a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="media/license-dark.svg"><img src="media/license-light.svg" alt="GPL-3.0 license"></picture></a></p>
 
-<p align="center">Released under <a href="LICENSE">GPL-3.0</a>. The bundled tools keep <a href="licenses/README.md">their own licenses</a>.</p>
+<p align="center"><sub>The bundled tools keep <a href="licenses/README.md">their own licenses</a>.</sub></p>
