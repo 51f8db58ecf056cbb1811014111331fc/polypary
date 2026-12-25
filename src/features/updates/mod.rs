@@ -32,7 +32,8 @@ const BUNDLE_ID: &str = "dev.polypary.app";
 const OWNER: &str = "sandcurl";
 const REPOSITORY: &str = "polypary";
 const STORE: &str = "updater-store.json";
-const CHECK_PAUSE: Duration = Duration::from_secs(6 * 60 * 60);
+/// The updater checks once after launch, and a pause of zero means it never checks again.
+const PAUSE_BETWEEN_CHECKS: Duration = Duration::ZERO;
 const RING_REDRAW_PAUSE: Duration = Duration::from_millis(200);
 const PUBLIC_KEY: [u8; 32] = [
     0xce, 0x6a, 0x7e, 0xa4, 0xa3, 0xfd, 0x27, 0x79, 0x47, 0x0b, 0xc0, 0xd9, 0xf3, 0x6e, 0x3f, 0xac,
@@ -216,7 +217,7 @@ fn downloaded_part(progress: Option<Progress>) -> f32 {
 fn config() -> UpdaterConfig {
     UpdaterConfig {
         bundle_id: BUNDLE_ID.into(),
-        check_interval: CHECK_PAUSE,
+        check_interval: PAUSE_BETWEEN_CHECKS,
         install_on_quit: true,
         trust: TrustPolicy { ed25519_public_keys: vec![PUBLIC_KEY], ..TrustPolicy::default() },
         ..UpdaterConfig::new(NAME, env!("CARGO_PKG_VERSION"))

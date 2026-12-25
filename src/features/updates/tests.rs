@@ -8,11 +8,20 @@ use super::Updates;
 use super::consent::{AskFirst, Consent};
 use super::dialog::restart_dialog;
 use super::view::{Opens, button_or_status, label};
-use super::{downloaded_part, shown_view};
+use super::{config, downloaded_part, shown_view};
 use crate::app::App;
 
 const VERSION: &str = "0.2.0";
 const DOWNLOADING: StageStep = StageStep::Downloading { delta: false };
+
+#[test]
+fn updates_are_checked_once_per_launch() {
+    let config = config();
+
+    assert!(config.auto_check);
+    assert!(!config.initial_delay.is_zero());
+    assert!(config.check_interval.is_zero());
+}
 
 #[test]
 fn the_button_says_what_a_click_does() {
