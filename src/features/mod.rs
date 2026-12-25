@@ -6,4 +6,5 @@ pub mod loading;
 pub mod reading;
 pub mod resolving;
 pub mod tabs;
+pub mod updates;
 pub mod welcome;

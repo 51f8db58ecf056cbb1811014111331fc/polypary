@@ -3,14 +3,13 @@ use rune_kit::{FileNode, Kit, Tree};
 use rune_theme_opencode::tree_icons;
 
 use crate::app::{App, FRAME_INSET};
-use crate::shared::footer::version;
-
-const VERSION_SIDES: f32 = 8.0;
+use crate::features::updates::{Opens, update_button};
+use crate::shared::footer::update_or_version;
 
 pub fn side_panel(app: &App, kit: &Kit) -> El {
     col().w_full().grow(1.0).min_h(0.0).children([
         file_tree(app, kit).grow(1.0).min_h(0.0),
-        version(kit).px(VERSION_SIDES).mb(FRAME_INSET),
+        update_or_version(update_button(app, Opens::Right, kit), kit).mb(FRAME_INSET),
     ])
 }
 

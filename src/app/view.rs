@@ -1,11 +1,12 @@
-use rune::{Cx, El, Player};
+use rune::{Cursor, Curve, Cx, Easing, El, Player};
 use rune_kit::shell::{SidebarToggle, SplitView};
-use rune_kit::{ControlSize, Kit};
+use rune_kit::{ControlSize, Kit, root};
 
 use super::App;
 use super::toolbar::toolbar;
 use crate::features::canvas::board_view;
 use crate::features::files::side_panel;
+use crate::features::updates::restart_dialog;
 use crate::features::welcome::{no_file_open, welcome};
 
 pub const FRAME_INSET: f32 = 8.0;
@@ -13,8 +14,12 @@ const PANEL_PADDING: f32 = 8.0;
 const TOGGLE_PAST_WINDOW_BUTTONS: f32 = 16.0;
 const TOGGLE_EDGE: f32 = 18.0;
 const TOGGLE_GAP: f32 = 4.0;
+const HOVER_IN: Curve = Curve::tween(0.12, Easing::EASE_OUT);
+const HOVER_OUT: Curve = Curve::tween(0.2, Easing::EASE_OUT);
 
 pub fn view(app: &App, cx: &mut Cx<App>) -> El {
+    cx.press_cursor(Cursor::Pointer);
+
     let plays_film = app.is_at_start() && !cx.is_reduced_motion();
     let film = plays_film.then(|| app.film.play(app.waker.as_ref()));
 
@@ -41,7 +46,10 @@ pub fn view(app: &App, cx: &mut Cx<App>) -> El {
         );
     }
 
-    split
+    let mut overlays = Vec::new();
+    restart_dialog(app, kit, &mut overlays);
+
+    let window = split
         .toolbar(toolbar(app, kit))
         .titlebar_inset(cx.titlebar_inset())
         .frame_inset(FRAME_INSET)
@@ -49,7 +57,9 @@ pub fn view(app: &App, cx: &mut Cx<App>) -> El {
         .sidebar_padding(PANEL_PADDING, PANEL_PADDING)
         .sidebar_toggle(toggle)
         .reduced_motion(cx.is_reduced_motion())
-        .build(kit)
+        .build(kit);
+
+    root(window.hover_motion_within(HOVER_IN, HOVER_OUT), overlays)
 }
 
 fn main_area(app: &App, film: Option<Player>, kit: &Kit) -> El {

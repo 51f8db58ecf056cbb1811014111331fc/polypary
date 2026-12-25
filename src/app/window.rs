@@ -16,13 +16,14 @@ pub fn run() {
     let spec = AppSpec::<App> {
         min_size: Some(MIN_SIZE),
         setup: Some(|app, waker| {
+            app.updates.start(waker.clone());
             app.waker = Some(waker);
 
             if let Some(path) = app.file.clone() {
                 app.show(path);
             }
         }),
-        poll: Some(|app, _, tx| app.receive(tx)),
+        poll: Some(|app, _, tx| app.receive(tx) | app.receive_update(tx)),
         on_key: Some(App::key),
         fonts: rune_theme_opencode::FONTS,
         families: rune_theme_opencode::FAMILIES,
@@ -39,6 +40,7 @@ pub fn run() {
         .args(tool_options)
         .init(move || app_showing(path.as_deref()))
         .settle_ready(READY_LIMIT, |app| !app.is_working)
+        .on_quit(|app, _| app.updates.install_on_quit())
         .on_open_files(|app, files, _| {
             if let Some(file) = files.first() {
                 app.open(file);

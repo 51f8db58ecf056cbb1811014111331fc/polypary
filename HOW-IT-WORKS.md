@@ -56,6 +56,14 @@ sequenceDiagram
     Window->>Worker: stop following the first one
 ```
 
+## Updates
+
+Polypary looks for a new version on GitHub when it starts and every 6 hours after that. If there is one, a round button takes the place of the version number. Nothing is downloaded until you click it. Point at the button to see the old and the new version. While the update downloads, a ring around the button fills up, and a click cancels the download. After that, click the button again to restart into the new version, or just quit and Polypary installs it on the way out.
+
+Every update is signed. The app has the public key and refuses an update that was signed with another one.
+
+`release.sh` builds the disk image, the update and `latest.json`, which tells installed apps about the new version. All three have to be on the release. The private key is in `~/.config/polypary/update-key`. Keep a backup, because installed apps can't update without it.
+
 ## Where the code is
 
 Every feature has a folder in `src/features`, with its tests. Code that several features need is in `src/shared`.
@@ -68,6 +76,7 @@ flowchart TD
     app --> tabs["tabs<br>open files"]
     app --> canvas["canvas<br>draws the tree, zooms"]
     app --> editor["editor<br>opens your editor"]
+    app --> updates["updates<br>installs new versions"]
     app --> loading["loading<br>background worker"]
     loading --> reading["reading<br>code to cards and links"]
     loading --> resolving["resolving<br>asks the type checkers"]

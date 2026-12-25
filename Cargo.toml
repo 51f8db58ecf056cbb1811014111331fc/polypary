@@ -8,6 +8,7 @@ license = "GPL-3.0-only"
 rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", features = ["native-file-dialog"] }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", default-features = false, features = ["node-graph", "shell-layout"] }
 rune-theme-opencode = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
+rune-update = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", default-features = false, features = ["ed25519", "in-app", "net"] }
 serde_json = "1"
 tree-sitter = "0.25"
 tree-sitter-bash = "0.25"

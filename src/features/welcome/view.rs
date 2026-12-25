@@ -3,7 +3,8 @@ use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 use rune_theme_opencode::icons;
 
 use crate::app::{App, OpenKind};
-use crate::shared::footer::version;
+use crate::features::updates::{Opens, update_button};
+use crate::shared::footer::update_or_version;
 
 const FILM_SHAPE: f32 = 16.0 / 9.0;
 const FILM_SIDES: f32 = 64.0;
@@ -14,11 +15,16 @@ const BUTTON_WIDTH: f32 = 164.0;
 const BUTTON_GAP: f32 = 10.0;
 const TEXT_GAP: f32 = 8.0;
 const TEXT_TO_BUTTONS: f32 = 12.0;
-const VERSION_SIDES: f32 = 16.0;
+const VERSION_EDGE: f32 = 16.0;
 
 pub fn welcome(app: &App, film: Option<Player>, kit: &Kit) -> El {
     let has_no_side_panel = app.files.folder.is_none();
-    let version_in_corner = has_no_side_panel.then(|| version(kit).px(VERSION_SIDES));
+    let version_in_corner = has_no_side_panel.then(|| {
+        update_or_version(update_button(app, Opens::Left, kit), kit)
+            .justify_end()
+            .px(VERSION_EDGE)
+            .mb(VERSION_EDGE)
+    });
 
     col()
         .key("welcome")

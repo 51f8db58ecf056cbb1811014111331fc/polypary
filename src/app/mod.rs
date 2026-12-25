@@ -16,6 +16,7 @@ use crate::features::editor::open_in_editor;
 use crate::features::files::{Files, Project};
 use crate::features::loading::Loader;
 use crate::features::tabs::{Closed, Tabs, scroll_to_tab};
+use crate::features::updates::Updates;
 use crate::features::welcome::Film;
 use crate::shared::shipped::shipped;
 
@@ -23,7 +24,7 @@ pub use dialogs::OpenKind;
 pub use view::FRAME_INSET;
 pub use window::run;
 
-const NAME: &str = "Polypary";
+pub const NAME: &str = "Polypary";
 const EXAMPLE: &str = "demo-project";
 const EXAMPLE_FILE: &str = "src/main.ts";
 const NO_CODE_IN_FOLDER: &str = "This folder has no Rust, Go, TypeScript, Ruby or Bash files";
@@ -34,6 +35,7 @@ pub struct App {
     pub files: Files,
     pub canvas: Canvas,
     pub film: Film,
+    pub updates: Updates,
     pub file: Option<PathBuf>,
     pub shown: Option<PathBuf>,
     pub error: Option<String>,
@@ -176,6 +178,14 @@ impl App {
         }
 
         true
+    }
+
+    fn receive_update(&mut self, tx: &mut Tx) -> bool {
+        self.updates.poll(tx).unwrap_or_else(|error| {
+            self.error = Some(error);
+
+            true
+        })
     }
 
     fn show_board(&mut self, path: &Path, board: Board, tx: &mut Tx) {
