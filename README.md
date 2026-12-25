@@ -119,7 +119,7 @@ When a new version is out, a button with a blue dot takes the place of the versi
 2. Start at card 1 and follow the numbers down.
 3. Keep it open while you or an agent edit the file. It redraws every time the file is saved.
 
-Polypary doesn't edit your code or send it anywhere. It does check GitHub for new versions of itself. There are some diagrams of the insides in [how it works](HOW-IT-WORKS.md).
+Polypary doesn't edit your code or send it anywhere. It does check GitHub for new versions of itself.
 
 ---
 
